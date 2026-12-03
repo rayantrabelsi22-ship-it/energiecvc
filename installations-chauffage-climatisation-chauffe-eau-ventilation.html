@@ -969,6 +969,45 @@ html[data-saison="ete"] .maison2{--m-air:#4aa8ea}
 .fond-c.clair.bleu .fc-l{opacity:calc(var(--o) * .5)}
 #contact{scroll-margin-top:calc(var(--header-h) - 34px)}
 </style>
+<style>
+/* Menu « Services » (03/12/2026) : ajouté sur toutes les pages */
+.nav-serv{position:relative;display:flex;align-items:center}
+.nav-serv-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 0;border:0;background:none;cursor:pointer;color:rgba(255,255,255,.82);font-family:var(--f-texte);font-size:15.5px;font-weight:500;line-height:inherit;position:relative}
+.nav-serv-btn svg{width:14px;height:14px;transition:rotate .25s}
+.nav-serv-btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--vert-logo);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav-serv-btn:hover,.nav-serv-btn.actif,.nav-serv-btn[aria-expanded="true"]{color:#fff}
+.nav-serv-btn.actif::after,.nav-serv-btn:hover::after{transform:scaleX(1)}
+.nav-serv-menu{position:absolute;top:100%;left:50%;translate:-50% 0;padding-top:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:60}
+.nav-serv-menu>div{display:grid;gap:2px;min-width:300px;padding:8px;border-radius:16px;background:linear-gradient(164deg,rgba(9,26,4,.98),rgba(11,44,18,.97));border:1.5px solid var(--neon);box-shadow:0 0 0 1px rgba(67,255,108,.2),0 0 26px rgba(67,255,108,.42),0 26px 50px -20px rgba(0,0,0,.75)}
+.nav-serv-btn[aria-expanded="true"]+.nav-serv-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+@media (hover:hover) and (pointer:fine){ .nav-serv:hover .nav-serv-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s} .nav-serv:hover .nav-serv-btn svg{rotate:180deg} }
+.nav-serv-btn[aria-expanded="true"] svg{rotate:180deg}
+.nav .nav-serv-menu a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:14.5px;font-weight:600;color:#eaffef;white-space:nowrap}
+.nav .nav-serv-menu a::after{display:none}
+.nav .nav-serv-menu a i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon);opacity:.55}
+.nav .nav-serv-menu a:hover,.nav .nav-serv-menu a:focus-visible,.nav .nav-serv-menu a[aria-current]{background:rgba(67,255,108,.13);color:#fff}
+.nav .nav-serv-menu a:hover i,.nav .nav-serv-menu a[aria-current] i{opacity:1}
+.nav a,.nav-serv-btn{white-space:nowrap}
+@media (max-width:1000px){ .site-header .nav{gap:15px} .nav a,.nav-serv-btn{font-size:14.5px} .site-header .wrap{gap:18px} }
+/* Menu du téléphone */
+.menu-mobile{overflow-y:auto}
+.menu-mobile nav .mm-serv{padding:10px 0 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.menu-mobile nav .mm-serv p{margin:0 0 6px;font:700 12px/1 var(--f-texte);letter-spacing:.08em;text-transform:uppercase;color:var(--neon)}
+.menu-mobile nav .mm-serv div{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.menu-mobile nav .mm-serv a{font:600 15.5px/1.25 var(--f-texte);letter-spacing:0;padding:7px 0;border:0;color:rgba(255,255,255,.9)}
+.menu-mobile nav .mm-serv a[aria-current]{color:var(--neon)}
+/* Pied de page : colonne « Nos services » */
+.pied2-grille{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:28px}
+@media (max-width:1100px){ .pied2-grille{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:860px){ .pied2-grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px} }
+/* Accueil : bouton « En savoir plus » des cartes Solutions */
+.sol2-plus{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:7px 13px;border-radius:999px;font:700 13px/1 var(--f-texte);text-decoration:none;color:var(--t);background:#fff;border:1.5px solid rgb(var(--c));box-shadow:0 0 10px rgb(var(--c) / .35);transition:box-shadow .2s,transform .2s}
+.sol2-plus svg{width:15px;height:15px;transition:transform .2s}
+.sol2-plus:hover{box-shadow:0 0 18px rgb(var(--c) / .75);transform:translateY(-1px)}
+.sol2-plus:hover svg{transform:translateX(3px)}
+.sol2-plus:focus-visible{outline:2px solid rgb(var(--c));outline-offset:2px}
+.sol2-aussi a{color:#0a6424;font-weight:700}
+</style>
 </head>
 <body>
 <header class="site-header toujours" id="entete">
@@ -976,6 +1015,7 @@ html[data-saison="ete"] .maison2{--m-air:#4aa8ea}
     <a class="brand" href="/" aria-label="Énergie+, accueil"><img src="img/logo.webp" alt="Énergie+ chauffage, climatisation et rénovation énergétique" width="640" height="212"></a>
     <nav class="nav" aria-label="Menu principal">
       <a href="/">Accueil</a>
+      <div class="nav-serv"><button class="nav-serv-btn" type="button" aria-expanded="false" aria-controls="nav-serv-menu">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-serv-menu" id="nav-serv-menu"><div><a href="/climatisation-reversible"><i></i>Climatisation réversible</a><a href="/climatisation-commerces-bureaux"><i></i>Clim commerces et bureaux</a><a href="/pompe-a-chaleur"><i></i>Pompe à chaleur</a><a href="/poele-chaudiere-granules-bois"><i></i>Poêles et chaudières bois</a><a href="/chauffe-eau-thermodynamique-solaire"><i></i>Chauffe-eau thermodynamique et solaire</a><a href="/vmc-ventilation"><i></i>VMC et ventilation</a></div></div></div>
       <a href="/installations-chauffage-climatisation-chauffe-eau-ventilation" aria-current="page">Installations</a>
       <a href="/avant-apres-energieplus">Avant / Après</a>
       <a href="/#contact">Contact</a>
@@ -996,6 +1036,7 @@ html[data-saison="ete"] .maison2{--m-air:#4aa8ea}
   </div>
   <nav aria-label="Menu principal">
     <a href="/">Accueil</a>
+    <div class="mm-serv"><p>Nos services</p><div><a href="/climatisation-reversible">Climatisation réversible</a><a href="/climatisation-commerces-bureaux">Clim commerces et bureaux</a><a href="/pompe-a-chaleur">Pompe à chaleur</a><a href="/poele-chaudiere-granules-bois">Poêles et chaudières bois</a><a href="/chauffe-eau-thermodynamique-solaire">Chauffe-eau thermodynamique et solaire</a><a href="/vmc-ventilation">VMC et ventilation</a></div></div>
     <a href="/installations-chauffage-climatisation-chauffe-eau-ventilation" aria-current="page">Installations</a>
     <a href="/avant-apres-energieplus">Avant / Après</a>
     <a href="/#contact">Contact</a>
@@ -1099,6 +1140,7 @@ html[data-saison="ete"] .maison2{--m-air:#4aa8ea}
       <div class="pied2-rge"><img src="img/rge-qualipac.webp" alt="RGE QualiPAC" width="252" height="150" loading="lazy"><img src="img/rge-qualibois.webp" alt="RGE Qualibois" width="253" height="150" loading="lazy"><img src="img/rge-qualisol.webp" alt="RGE Qualisol" width="264" height="150" loading="lazy"></div>
     </div>
     <nav aria-label="Pages du site"><h4>Le site</h4><ul><li><a href="/">Accueil</a></li><li><a href="/installations-chauffage-climatisation-chauffe-eau-ventilation" aria-current="page">Installations</a></li><li><a href="/avant-apres-energieplus">Avant / Après</a></li><li><a href="/#contact">Contact</a></li><li><a href="/devis-gratuit">Devis gratuit</a></li></ul></nav>
+    <nav aria-label="Nos services"><h4>Nos services</h4><ul><li><a href="/climatisation-reversible">Climatisation réversible</a></li><li><a href="/climatisation-commerces-bureaux">Clim commerces et bureaux</a></li><li><a href="/pompe-a-chaleur">Pompe à chaleur</a></li><li><a href="/poele-chaudiere-granules-bois">Poêles et chaudières bois</a></li><li><a href="/chauffe-eau-thermodynamique-solaire">Chauffe-eau thermodynamique et solaire</a></li><li><a href="/vmc-ventilation">VMC et ventilation</a></li></ul></nav>
     <div><h4>Nous joindre</h4><ul><li><a href="tel:+33760198606">Bureau Énergie+ : 07 60 19 86 06</a></li><li><a href="https://wa.me/33760198606">WhatsApp</a></li><li><a href="mailto:contact@energiecvc.com">contact@energiecvc.com</a></li><li>5 lotissement le Clos du Chardonnay<br>26140 Saint-Rambert-d'Albon</li></ul></div>
     <div><h4>Suivez-nous ici !</h4><ul class="rs2"><li><a class="instagram" href="https://www.instagram.com/energie_plus26" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a class="tiktok" href="https://www.tiktok.com/@energieplus_" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a class="youtube" href="https://www.youtube.com/@Energieplus26" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9L15.6 12z"/></svg></a></li><li><a class="snapchat" href="https://snapchat.com/t/kIt4U8I3" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8c2.9 0 4.9 2.1 4.9 5v2.3l1.7-.6c.5-.1.9.4.6.8-.4.5-1.3.9-2.1 1.1.6 1.7 1.9 3 3.5 3.5.4.1.4.6 0 .8-.7.3-1.5.4-2.1.6-.2.5-.2 1-.6 1.1-.7.1-1.6-.2-2.6.1-1 .3-1.8 1.4-3.3 1.4s-2.3-1.1-3.3-1.4c-1-.3-1.9 0-2.6-.1-.4-.1-.4-.6-.6-1.1-.6-.2-1.4-.3-2.1-.6-.4-.2-.4-.7 0-.8 1.6-.5 2.9-1.8 3.5-3.5-.8-.2-1.7-.6-2.1-1.1-.3-.4.1-.9.6-.8l1.7.6V7.8c0-2.9 2-5 4.9-5z"/></svg></a></li><li><a class="linkedin" href="https://www.linkedin.com/in/roujdi-trabelsi-289347353/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a></li></ul></div>
   </div>
@@ -1228,6 +1270,14 @@ document.documentElement.classList.add('js');
     ouvre(l,vis.indexOf(it),this);
   }); });
   cartes.forEach(function(c,i){ c.addEventListener('click',function(){ if(zone.dataset.glisse) return; if(c.tabIndex!==0){ var d=devant(); var s=((i-d+N+N/2)%N)-N/2; pas(Math.round(s)); return; } ouvre(CLIPS,i,c); }); });
+})();
+</script>
+<script>
+(function(){ var b=document.querySelector('.nav-serv-btn'); if(!b) return; var z=b.parentNode;
+  b.addEventListener('click',function(){ b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'); });
+  document.addEventListener('click',function(e){ if(!z.contains(e.target)) b.setAttribute('aria-expanded','false'); });
+  z.addEventListener('keydown',function(e){ if(e.key==='Escape'){ b.setAttribute('aria-expanded','false'); b.focus(); } });
+  z.addEventListener('focusout',function(e){ if(!z.contains(e.relatedTarget)) b.setAttribute('aria-expanded','false'); });
 })();
 </script>
 </body>
